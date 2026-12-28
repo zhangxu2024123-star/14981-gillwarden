@@ -1,0 +1,252 @@
+GILLWARDEN verifier - order 14981
+candidate: /home/ops/b2_20261228_pm/14981/variants/paper_armor
+godot: /home/ops/tools/godot48/Godot_v4.8-stable_linux.x86_64 (4.8.stable.official.6b1d9928d)
+PASS [STATIC] files.required - required files present (incl. 12 WAVs)
+PASS [STATIC] project.settings - Godot 4.8, 1280x720, GL Compatibility, main.tscn
+PASS [STATIC] main.scene - main.tscn references scripts/main.gd on a Control
+PASS [STATIC] content.pinned_sha256 - sha256=95c8d9e44792128a
+PASS [STATIC] audio.pinned_sha256 - all 12 WAV sha256 match the canonical procedural set
+PASS [STATIC] audio.wav_headers - 12 WAVs: 44.1 kHz mono 16-bit, documented durations
+PASS [STATIC] audio.provenance - PROVENANCE.txt lists the synthesised recipe, seed and all 12 sha256
+PASS [STATIC] scripts.api_surface - all 28 documented functions are present in core.gd
+PASS [STATIC] scripts.capture_mode - main.gd implements the documented capture mode
+PASS [STATIC] sources.no_network_or_exec - no network / shell-exec tokens in game sources
+PASS [STATIC] sources.original_procedural_assets - no external image/font/audio files (art is procedural)
+HARNESS CMD: /home/ops/tools/godot48/Godot_v4.8-stable_linux.x86_64 --headless --path /tmp/gw14981_iu9lcl_f/candidate --script /tmp/gw14981_iu9lcl_f/candidate/__verify_harness.gd -- --out=/tmp/gw14981_iu9lcl_f/harness_out.json
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+HCHECK PASS api.core_loads res://scripts/core.gd
+HCHECK PASS api.fresh_state state=title phase=idle gold=260
+HCHECK PASS api.tables defs 4/4 waves 10
+HCHECK PASS api.public_methods missing: 
+HCHECK PASS api.probe_hooks missing: 
+HCHECK PASS api.economy_pinned 260 / 20 / 10 s / 0.7
+HCHECK PASS api.link_contract_pinned 2 links / range 2 / .15 / .2 / .08
+HCHECK PASS api.level_contract_pinned 3 levels, x1.5, x0.9, +0.25 cell
+HCHECK PASS api.skills_pinned burst 26 dmg / 24 s; mend +3 / 40 s
+HCHECK PASS api.waves_wellformed groups ok, total=366
+HCHECK PASS api.map 20x15x48, 8 waypoints x2
+HCHECK PASS api.routes entries 120/552, shared exit, >1400 px each
+HCHECK PASS life.title_blocks_building place on title returns -1
+HCHECK PASS life.title_no_clock elapsed=0.0
+HCHECK PASS life.start playing/prep/10 s
+HCHECK PASS life.start_resources 260/20/empty
+HCHECK PASS life.advance_delta prep=8.99999999999995 elapsed=1.0
+HCHECK PASS life.wave_autostart phase=combat queue=13
+HCHECK PASS life.first_spawn enemies=1
+HCHECK PASS life.all_spawned queue=0 enemies=13
+HCHECK PASS life.no_call_in_combat call_next_wave=false
+HCHECK PASS life.run_start_event 1
+HCHECK PASS life.drain_clears second drain empty
+HCHECK PASS life.pause_freezes elapsed=1.0 -> 1.0
+HCHECK PASS life.pause_resumes elapsed=1.5
+HCHECK PASS build.lantern id=1 gold=210
+HCHECK PASS build.validation occ=occupied route=on_route blocked=blocked oob=out_of_bounds kind=unknown_kind
+HCHECK PASS build.failed_place_keeps_gold gold=210
+HCHECK PASS build.no_gold gold=10 err=gold
+HCHECK PASS build.upgrade_costs 45 65 -1 68 86 124
+HCHECK PASS build.upgrade_flow gold 165 -> 100 -> 100, lvl 2 -> 3 -> 3, err=max_level
+HCHECK PASS build.upgrade_effects dmg=20.25 rng=144.0 int=0.405
+HCHECK PASS build.tower_upgrade_cost max-level cost=-1, unknown tower empty
+HCHECK PASS build.upgrade_needs_gold err=gold
+HCHECK PASS build.sell_unknown refund=-1
+HCHECK PASS build.sell_invested invested 50+45+65=160 -> refund 112 (expect 112), gold 100 -> 212, err=
+HCHECK PASS build.sell_stats sold=1 refunded=112
+HCHECK PASS build.sell_base refund=35 gold=245
+HCHECK PASS links.lone_tower links=0 mult=1.0
+HCHECK PASS links.pair links=[[1, 2]] mult=1.15
+HCHECK PASS links.triangle links=[[1, 2], [1, 3], [2, 3]] mult1=1.3 mult3=1.3
+HCHECK PASS links.fourth_recompute links=[[1, 2], [1, 3], [2, 4], [3, 4]] new=[2, 3]
+HCHECK PASS links.far_no_link links=4 far links=[]
+HCHECK PASS links.sell_rebuild refund=35 links=[[1, 3], [1, 4], [3, 4]] t1.links=[3, 4]
+HCHECK PASS links.chebyshev_range2 links=1
+HCHECK PASS links.distance3 links=0
+HCHECK PASS links.mycore_base links=[[1, 2]] dmg=1.35 rate=1.08
+HCHECK PASS links.mycore_no_attack role=support
+HCHECK PASS links.mycore_l2 dmg=1.55 rate=1.16
+HCHECK PASS links.mycore_l3 dmg=1.75 rate=1.24
+HCHECK PASS links.mycore_scoped links=2 far=[3] dmg=1.35
+HCHECK PASS links.max_two_per_tower max degree=2 links=8
+HCHECK PASS target.default_first picked=0
+HCHECK PASS target.last set=true picked=1
+HCHECK PASS target.strong set=true picked=1
+HCHECK PASS target.nearest set=true picked=0
+HCHECK PASS target.invalid_mode err=bad_mode
+HCHECK PASS target.cycle_order ["last", "strong", "nearest", "first"]
+HCHECK PASS target.unknown_tower cycle=''
+HCHECK FAIL target.strong_fires shellback=141.0 grub=40.0 shots=1
+HCHECK PASS target.no_enemy_no_shot shots=0 cooldown=0.0
+HCHECK PASS target.out_of_range shots=0 hp=40.0
+HCHECK PASS combat.linked_damage hp=19.3 shots=2
+HCHECK FAIL combat.cadence_armor shots=2 hp=2582.0
+HCHECK PASS combat.briar_splash hp=24.0/24.0/40.0 dealt=32.0
+HCHECK FAIL combat.armor_floor after 3 raw: 147.0, after 16 raw: 131.0
+HCHECK PASS combat.kill_bounty dead=true gold 260 -> 263 kills=1
+HCHECK PASS combat.slow_value in=0.3 out=0.0
+HCHECK PASS combat.slow_movement dist=557.400000000001 shots=0
+HCHECK PASS combat.slow_upgrade slow=0.35
+HCHECK PASS combat.no_slow_baseline dist=570.000000000003
+HCHECK PASS combat.slow_no_stack slow=0.3
+HCHECK PASS leak.grub integrity=19 leaks=1
+HCHECK PASS leak.shellback integrity=18
+HCHECK PASS leak.matriarch integrity=12 state=playing
+HCHECK PASS defeat.trigger state=defeat integrity=0 enemies=0
+HCHECK PASS defeat.frozen elapsed frozen, build/skill refused
+HCHECK PASS restart.after_defeat elapsed=0.0 prep=10.0 gold=260 stats.kills=0 burst_cd=0.0 paused=false
+HCHECK PASS skills.refusals burst='no_targets' mend='full_integrity'
+HCHECK FAIL skills.burst_all hp=[14.0, 14.0, 2.0, 124.0] gold 260 -> 260
+HCHECK PASS skills.burst_cooldown cd=24.0 bursts=1 err=cooldown
+HCHECK PASS skills.cooldown_ticks cd=23.0000000000001
+HCHECK PASS skills.burst_kill_wave gold 260 -> 275 phase=prep wave=1
+HCHECK PASS skills.mend integrity=18 cd=40.0 second=false err=cooldown
+HCHECK PASS skills.mend_clamp integrity=20 err=full_integrity
+HCHECK PASS skills.mend_ticks_in_prep cd=38.0000000000001
+HCHECK PASS skills.title_refused skills unavailable on title
+HCHECK PASS flow.early_call_bonus gold 260 -> 263 early_bonus=3
+HCHECK PASS flow.call_twice_refused second call returns false
+HCHECK PASS flow.deterministic_substeps advance(10.0) == 600 x advance(1/60)
+HCHECK PASS flow.summary_keys missing keys or wrong state
+HCHECK PASS flow.score_formula score=2000 summary=2000
+HCHECK PASS flow.escalation wave1 hp 520, wave10 hp 8334
+HCHECK PASS pilot.victory state=victory wave_index=10 integrity=8 kills=363 leaks=3 elapsed=400.999999999964
+HCHECK PASS pilot.ten_waves cleared=10
+HCHECK PASS pilot.integrity_positive integrity=8
+HCHECK PASS pilot.all_crawlers_accounted kills 363 + leaks 3
+HCHECK PASS pilot.built_and_upgraded built=11 upgrades=12
+HCHECK PASS pilot.used_links max_links=11 final=11
+HCHECK PASS pilot.used_both_arts bursts=17 mends=4
+HCHECK PASS pilot.saw_matriarch matriarch observed=true
+HCHECK PASS pilot.invariants bad bitmask=0
+HCHECK PASS pilot.gold_conservation gold=971 earned=2117 spent=1406
+HCHECK PASS pilot.score_formula score=8047
+HCHECK PASS pilot.duration elapsed=400.999999999964
+HCHECK PASS pilot.reproducible run2 score=8047 kills=363 integrity=8 elapsed=400.999999999964
+HCHECK PASS pilot.restart_after_victory after victory restart: elapsed=0.0 prep=10.0 kills=0 links=0
+HCHECK PASS pilot.restart_only_run_start events=1
+HCHECK PASS idle.loses state=defeat integrity=0
+HCHECK PASS idle.leaks_20 leaks=20 kills=0
+HCHECK PASS idle.wave2 wave_index=1 elapsed=88.5333333333296
+HCHECK PASS idle.gold_reward gold=272
+HCHECK PASS idle.summary score=62
+HARNESS_SUMMARY pass=109 fail=4
+
+FAIL [HARNESS] exit_and_report - exit=1 report_exists=True
+PASS [HARNESS] api.core_loads - res://scripts/core.gd
+PASS [HARNESS] api.fresh_state - state=title phase=idle gold=260
+PASS [HARNESS] api.tables - defs 4/4 waves 10
+PASS [HARNESS] api.public_methods - missing: 
+PASS [HARNESS] api.probe_hooks - missing: 
+PASS [HARNESS] api.economy_pinned - 260 / 20 / 10 s / 0.7
+PASS [HARNESS] api.link_contract_pinned - 2 links / range 2 / .15 / .2 / .08
+PASS [HARNESS] api.level_contract_pinned - 3 levels, x1.5, x0.9, +0.25 cell
+PASS [HARNESS] api.skills_pinned - burst 26 dmg / 24 s; mend +3 / 40 s
+PASS [HARNESS] api.waves_wellformed - groups ok, total=366
+PASS [HARNESS] api.map - 20x15x48, 8 waypoints x2
+PASS [HARNESS] api.routes - entries 120/552, shared exit, >1400 px each
+PASS [HARNESS] life.title_blocks_building - place on title returns -1
+PASS [HARNESS] life.title_no_clock - elapsed=0.0
+PASS [HARNESS] life.start - playing/prep/10 s
+PASS [HARNESS] life.start_resources - 260/20/empty
+PASS [HARNESS] life.advance_delta - prep=8.99999999999995 elapsed=1.0
+PASS [HARNESS] life.wave_autostart - phase=combat queue=13
+PASS [HARNESS] life.first_spawn - enemies=1
+PASS [HARNESS] life.all_spawned - queue=0 enemies=13
+PASS [HARNESS] life.no_call_in_combat - call_next_wave=false
+PASS [HARNESS] life.run_start_event - 1
+PASS [HARNESS] life.drain_clears - second drain empty
+PASS [HARNESS] life.pause_freezes - elapsed=1.0 -> 1.0
+PASS [HARNESS] life.pause_resumes - elapsed=1.5
+PASS [HARNESS] build.lantern - id=1 gold=210
+PASS [HARNESS] build.validation - occ=occupied route=on_route blocked=blocked oob=out_of_bounds kind=unknown_kind
+PASS [HARNESS] build.failed_place_keeps_gold - gold=210
+PASS [HARNESS] build.no_gold - gold=10 err=gold
+PASS [HARNESS] build.upgrade_costs - 45 65 -1 68 86 124
+PASS [HARNESS] build.upgrade_flow - gold 165 -> 100 -> 100, lvl 2 -> 3 -> 3, err=max_level
+PASS [HARNESS] build.upgrade_effects - dmg=20.25 rng=144.0 int=0.405
+PASS [HARNESS] build.tower_upgrade_cost - max-level cost=-1, unknown tower empty
+PASS [HARNESS] build.upgrade_needs_gold - err=gold
+PASS [HARNESS] build.sell_unknown - refund=-1
+PASS [HARNESS] build.sell_invested - invested 50+45+65=160 -> refund 112 (expect 112), gold 100 -> 212, err=
+PASS [HARNESS] build.sell_stats - sold=1 refunded=112
+PASS [HARNESS] build.sell_base - refund=35 gold=245
+PASS [HARNESS] links.lone_tower - links=0 mult=1.0
+PASS [HARNESS] links.pair - links=[[1, 2]] mult=1.15
+PASS [HARNESS] links.triangle - links=[[1, 2], [1, 3], [2, 3]] mult1=1.3 mult3=1.3
+PASS [HARNESS] links.fourth_recompute - links=[[1, 2], [1, 3], [2, 4], [3, 4]] new=[2, 3]
+PASS [HARNESS] links.far_no_link - links=4 far links=[]
+PASS [HARNESS] links.sell_rebuild - refund=35 links=[[1, 3], [1, 4], [3, 4]] t1.links=[3, 4]
+PASS [HARNESS] links.chebyshev_range2 - links=1
+PASS [HARNESS] links.distance3 - links=0
+PASS [HARNESS] links.mycore_base - links=[[1, 2]] dmg=1.35 rate=1.08
+PASS [HARNESS] links.mycore_no_attack - role=support
+PASS [HARNESS] links.mycore_l2 - dmg=1.55 rate=1.16
+PASS [HARNESS] links.mycore_l3 - dmg=1.75 rate=1.24
+PASS [HARNESS] links.mycore_scoped - links=2 far=[3] dmg=1.35
+PASS [HARNESS] links.max_two_per_tower - max degree=2 links=8
+PASS [HARNESS] target.default_first - picked=0
+PASS [HARNESS] target.last - set=true picked=1
+PASS [HARNESS] target.strong - set=true picked=1
+PASS [HARNESS] target.nearest - set=true picked=0
+PASS [HARNESS] target.invalid_mode - err=bad_mode
+PASS [HARNESS] target.cycle_order - ["last", "strong", "nearest", "first"]
+PASS [HARNESS] target.unknown_tower - cycle=''
+FAIL [HARNESS] target.strong_fires - shellback=141.0 grub=40.0 shots=1
+PASS [HARNESS] target.no_enemy_no_shot - shots=0 cooldown=0.0
+PASS [HARNESS] target.out_of_range - shots=0 hp=40.0
+PASS [HARNESS] combat.linked_damage - hp=19.3 shots=2
+FAIL [HARNESS] combat.cadence_armor - shots=2 hp=2582.0
+PASS [HARNESS] combat.briar_splash - hp=24.0/24.0/40.0 dealt=32.0
+FAIL [HARNESS] combat.armor_floor - after 3 raw: 147.0, after 16 raw: 131.0
+PASS [HARNESS] combat.kill_bounty - dead=true gold 260 -> 263 kills=1
+PASS [HARNESS] combat.slow_value - in=0.3 out=0.0
+PASS [HARNESS] combat.slow_movement - dist=557.400000000001 shots=0
+PASS [HARNESS] combat.slow_upgrade - slow=0.35
+PASS [HARNESS] combat.no_slow_baseline - dist=570.000000000003
+PASS [HARNESS] combat.slow_no_stack - slow=0.3
+PASS [HARNESS] leak.grub - integrity=19 leaks=1
+PASS [HARNESS] leak.shellback - integrity=18
+PASS [HARNESS] leak.matriarch - integrity=12 state=playing
+PASS [HARNESS] defeat.trigger - state=defeat integrity=0 enemies=0
+PASS [HARNESS] defeat.frozen - elapsed frozen, build/skill refused
+PASS [HARNESS] restart.after_defeat - elapsed=0.0 prep=10.0 gold=260 stats.kills=0 burst_cd=0.0 paused=false
+PASS [HARNESS] skills.refusals - burst='no_targets' mend='full_integrity'
+FAIL [HARNESS] skills.burst_all - hp=[14.0, 14.0, 2.0, 124.0] gold 260 -> 260
+PASS [HARNESS] skills.burst_cooldown - cd=24.0 bursts=1 err=cooldown
+PASS [HARNESS] skills.cooldown_ticks - cd=23.0000000000001
+PASS [HARNESS] skills.burst_kill_wave - gold 260 -> 275 phase=prep wave=1
+PASS [HARNESS] skills.mend - integrity=18 cd=40.0 second=false err=cooldown
+PASS [HARNESS] skills.mend_clamp - integrity=20 err=full_integrity
+PASS [HARNESS] skills.mend_ticks_in_prep - cd=38.0000000000001
+PASS [HARNESS] skills.title_refused - skills unavailable on title
+PASS [HARNESS] flow.early_call_bonus - gold 260 -> 263 early_bonus=3
+PASS [HARNESS] flow.call_twice_refused - second call returns false
+PASS [HARNESS] flow.deterministic_substeps - advance(10.0) == 600 x advance(1/60)
+PASS [HARNESS] flow.summary_keys - missing keys or wrong state
+PASS [HARNESS] flow.score_formula - score=2000 summary=2000
+PASS [HARNESS] flow.escalation - wave1 hp 520, wave10 hp 8334
+PASS [HARNESS] pilot.victory - state=victory wave_index=10 integrity=8 kills=363 leaks=3 elapsed=400.999999999964
+PASS [HARNESS] pilot.ten_waves - cleared=10
+PASS [HARNESS] pilot.integrity_positive - integrity=8
+PASS [HARNESS] pilot.all_crawlers_accounted - kills 363 + leaks 3
+PASS [HARNESS] pilot.built_and_upgraded - built=11 upgrades=12
+PASS [HARNESS] pilot.used_links - max_links=11 final=11
+PASS [HARNESS] pilot.used_both_arts - bursts=17 mends=4
+PASS [HARNESS] pilot.saw_matriarch - matriarch observed=true
+PASS [HARNESS] pilot.invariants - bad bitmask=0
+PASS [HARNESS] pilot.gold_conservation - gold=971 earned=2117 spent=1406
+PASS [HARNESS] pilot.score_formula - score=8047
+PASS [HARNESS] pilot.duration - elapsed=400.999999999964
+PASS [HARNESS] pilot.reproducible - run2 score=8047 kills=363 integrity=8 elapsed=400.999999999964
+PASS [HARNESS] pilot.restart_after_victory - after victory restart: elapsed=0.0 prep=10.0 kills=0 links=0
+PASS [HARNESS] pilot.restart_only_run_start - events=1
+PASS [HARNESS] idle.loses - state=defeat integrity=0
+PASS [HARNESS] idle.leaks_20 - leaks=20 kills=0
+PASS [HARNESS] idle.wave2 - wave_index=1 elapsed=88.5333333333296
+PASS [HARNESS] idle.gold_reward - gold=272
+PASS [HARNESS] idle.summary - score=62
+PASS [HARNESS] report_counts_consistent - harness passed=109 failed=4 checks=113
+report written: verifier/logs/verify_variant_paper_armor.json
+
+==== GILLWARDEN VERDICT: REJECT  (121/126 checks, groups: STATIC 11/11, HARNESS 110/115) ====
+pilot: {"built": 11, "bursts": 17, "defeat": false, "early_bonus": 95, "earned": 2117, "elapsed": 400.999999999964, "gold": 971, "integrity": 8, "kills": 363, "leaks": 3, "links": 11, "max_integrity": 20, "mends": 4, "score": 8047, "spent": 1406, "state": "victory", "towers": 11, "upgrades": 12, "victory": true, "wave_index": 10, "wave_total": 10, "waves_cleared": 10}
+idle: {"built": 0, "bursts": 0, "defeat": true, "early_bonus": 0, "earned": 12, "elapsed": 88.5333333333296, "gold": 272, "integrity": 0, "kills": 0, "leaks": 20, "links": 0, "max_integrity": 20, "mends": 0, "score": 62, "spent": 0, "state": "defeat", "towers": 0, "upgrades": 0, "victory": false, "wave_index": 1, "wave_total": 10, "waves_cleared": 1}

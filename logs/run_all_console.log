@@ -1,0 +1,16 @@
+== Godot ==
+4.8.stable.official.6b1d9928d
+== headless core tests (TAP) ==
+core_exit=0 ok=222
+ok 222 - restart emits only a run_start event
+# pass 222 / # fail 0
+== headless scene / input-path test ==
+scene_exit=0 ok=72
+WARNING: 27 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+== starter smoke (intentionally incomplete, must still boot) ==
+starter_smoke_exit=0
+STARTER_READY godot=4.8-stable (official) waves=10 towers=4 enemies=4 state=title
+== script-error scan (a swallowed runtime error must fail the suite) ==
+no_script_errors
+ALL_HEADLESS_DONE core=0 scene=0 scan=0

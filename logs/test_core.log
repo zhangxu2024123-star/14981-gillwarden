@@ -1,0 +1,225 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ok 1 - new core boots into title/idle
+ok 2 - content has ten waves
+ok 3 - four tower kinds are defined
+ok 4 - four enemy kinds are defined
+ok 5 - tower order is lantern/briar/rimecap/mycore
+ok 6 - enemy order is grub/skitter/shellback/matriarch
+ok 7 - starting gold 260 / integrity 20
+ok 8 - prep 10 s / sell refund 70%
+ok 9 - links: max 2 per tower, range 2 cells
+ok 10 - base link bonus +15% damage
+ok 11 - Mycore link bonus +20% dmg / +8% rate per level
+ok 12 - three levels, x1.5 damage per level
+ok 13 - two vein arts: burst + mend
+ok 14 - tower roles attack/slow/support
+ok 15 - lantern 0.5s interval, briar splash 0.9 cells
+ok 16 - shellback armour 4, matriarch leak 8
+ok 17 - every wave group names a valid enemy and route with count > 0
+ok 18 - ten waves schedule 366 crawlers in total
+ok 19 - final two waves are named
+ok 20 - wave 1 opens with grubs, wave 10 has two Matriarchs
+ok 21 - lantern upgrades cost 45 / 65 / none
+ok 22 - briar 67.5 rounds to 68, mycore 85.5 rounds to 86
+ok 23 - map is 20x15 cells of 48 px
+ok 24 - cell (8,6) is buildable soil
+ok 25 - cell (8,5) is tunnel and cannot hold a tower
+ok 26 - vertical tunnel cell (3,4) is blocked for building
+ok 27 - decorative rock (1,1) is blocked
+ok 28 - out-of-bounds cells are not buildable
+ok 29 - both routes share the merged exit tunnel at row 7
+ok 30 - both routes have 8 waypoints
+ok 31 - gallery A enters at y=120, gallery B at y=552
+ok 32 - routes start left of the board and end right of the board
+ok 33 - both galleries terminate at the same Vein Heart exit
+ok 34 - both routes are longer than 1400 px
+ok 35 - the galleries are distinct paths
+ok 36 - route sampler hits both ends
+ok 37 - route A at 336 px is the cell (3,5) centre
+ok 38 - pixel to cell conversion works
+ok 39 - buildable count = 300 - path cells - blocked cells
+ok 40 - 16 decorative rock cells
+ok 41 - place_tower refused on title screen
+ok 42 - advance does nothing on title screen
+ok 43 - start_game enters prep with 10 s on the clock
+ok 44 - fresh run has 260 gold, 20 integrity, empty board
+ok 45 - advance(1) ticks prep and elapsed by 1 s
+ok 46 - prep expiry starts wave 1 automatically
+ok 47 - wave 1 queues 13 grubs
+ok 48 - the first crawler spawns at t=0 of wave 1
+ok 49 - all 13 wave-1 crawlers have spawned after 12 s
+ok 50 - call_next_wave is refused during combat
+ok 51 - call_next_wave starts the wave during prep
+ok 52 - early-call bonus is floor(3.7) = +3 gold
+ok 53 - early-call bonus is recorded in stats
+ok 54 - toggle_pause pauses
+ok 55 - advance is ignored while paused
+ok 56 - toggle_pause resumes
+ok 57 - advance resumes after unpause
+ok 58 - set_paused(true) works
+ok 59 - start_game emits a run_start event
+ok 60 - drain_events clears the queue
+ok 61 - placing a lantern costs 50 and returns id 1
+ok 62 - tower record stores kind/level
+ok 63 - occupied cells are refused
+ok 64 - tunnel cells are refused with on_route
+ok 65 - rock cells are refused with blocked
+ok 66 - outside cells are refused with out_of_bounds
+ok 67 - unknown tower kinds are refused
+ok 68 - failed placements never change gold
+ok 69 - is_buildable reflects occupied cells
+ok 70 - tower_id_at finds towers
+ok 71 - insufficient gold refused without spending
+ok 72 - first upgrade succeeds
+ok 73 - upgrade deducts 45 and raises level to 2
+ok 74 - selling a lvl-2 lantern refunds floor(95*0.7)=66
+ok 75 - selling removes the tower and its links
+ok 76 - selling an unknown tower returns -1
+ok 77 - sell/refund/spend are recorded in stats
+ok 78 - two upgrades bring a tower to max level 3
+ok 79 - a third upgrade is refused with max_level
+ok 80 - upgrade costs sum to 50+45+65=160
+ok 81 - upgrade with zero gold fails
+ok 82 - upgrade with insufficient gold reports gold
+ok 83 - failed upgrade leaves the level untouched
+ok 84 - tower_upgrade_cost of unknown id is -1
+ok 85 - a lone tower has no links and x1.00 damage
+ok 86 - two towers one cell apart link both ways
+ok 87 - a single link gives x1.15 damage
+ok 88 - a third tower one cell from #1 closes a fully linked triangle (3 links)
+ok 89 - the middle tower has two links -> x1.30 damage
+ok 90 - the new briar links to both lanterns -> x1.30
+ok 91 - a fourth neighbour recomputes the greedy graph to 4 links; the newest rimecap gets two partners
+ok 92 - every tower in the 2x2 block is saturated at exactly 2 links
+ok 93 - link partners are symmetric and deterministic
+ok 94 - a tower far away creates no link
+ok 95 - an unlinked tower keeps x1.00 damage
+ok 96 - selling a base lantern refunds 35
+ok 97 - links are rebuilt after a sale as a new triangle (1-3, 1-4, 3-4)
+ok 98 - sold tower ids never remain in links
+ok 99 - after the sale each linked pair grants +15% again (two links -> x1.30)
+ok 100 - offset (2,1) is within Chebyshev range 2 and links
+ok 101 - the offset partner is linked
+ok 102 - distance 3 does not link
+ok 103 - upgrading keeps the link topology and bonus
+ok 104 - lvl-2 lantern base damage is 9*1.5=13.5
+ok 105 - lvl-2 lantern range 2.75 cells and interval 0.45 s
+ok 106 - Mycore costs 95
+ok 107 - Mycore eff role is support
+ok 108 - Mycore links to an adjacent lantern
+ok 109 - linked lvl-1 Mycore gives 1 + .15 + .20 = x1.35 damage
+ok 110 - linked lvl-1 Mycore gives x1.08 fire rate
+ok 111 - Mycore also receives the generic +15% link bonus (unused, no attack)
+ok 112 - Mycore lvl-1 -> 2 costs 86
+ok 113 - lvl-2 Mycore boost becomes +40% dmg / +16% rate
+ok 114 - gold tracks Mycore + lantern + upgrade
+ok 115 - Mycore lvl-2 -> 3 costs 124
+ok 116 - Mycore reaches level 3 with enough gold
+ok 117 - lvl-3 Mycore boost is +60% dmg / +24% rate
+ok 118 - second Mycore links only within its own range
+ok 119 - far lantern gets mycore boost only from its own linked Mycore
+ok 120 - rimecap lvl 1 slows 30%
+ok 121 - rimecap upgrades
+ok 122 - rimecap lvl 2 slows 35% with +0.25 cell range
+ok 123 - rimecap has no attack interval
+ok 124 - FIRST targets the crawler furthest along the route
+ok 125 - set_target_mode accepts last
+ok 126 - LAST targets the crawler nearest the entrance
+ok 127 - set_target_mode accepts strong
+ok 128 - STRONG targets the highest max-HP crawler (shellback)
+ok 129 - set_target_mode accepts nearest
+ok 130 - NEAREST targets the crawler closest to the tower
+ok 131 - invalid target mode is refused
+ok 132 - cycle_target_mode goes first -> last
+ok 133 - cycle order last -> strong -> nearest -> first
+ok 134 - cycle on unknown tower returns empty
+ok 135 - set_target_mode on unknown tower fails
+ok 136 - STRONG shot hits shellback for 9-4=5 and leaves the grub untouched
+ok 137 - a shot increments shots and starts the cooldown
+ok 138 - targeting helper returns an index while enemies are in range
+ok 139 - no enemies in range -> no shot and cooldown stays 0
+ok 140 - no target returns -1
+ok 141 - both linked lanterns fire: 40 - 2*(9*1.15) = 19.3 hp left
+ok 142 - briar splash hits both grubs within 43.2 px for 16 damage each
+ok 143 - a grub 196 px away is outside the 0.9-cell splash
+ok 144 - briar damage_dealt counts both splash hits
+ok 145 - flat armour 4 reduces 3 raw damage to the minimum 1
+ok 146 - 16 raw damage vs 4 armour deals 12
+ok 147 - lethal damage marks the crawler dead
+ok 148 - reaping a dead skitter pays its 3 gold bounty
+ok 149 - enemies outside the range circle are not shot
+ok 150 - a 0.5 s lantern fires exactly twice in 1.0 s
+ok 151 - each lantern shot vs matriarch armour 7 deals 2 (min raw-armour)
+ok 152 - a grub walks 42 px in 1 s without slow
+ok 153 - _slow_at is 0.30 inside a lvl-1 rimecap aura
+ok 154 - _slow_at is 0 outside every aura
+ok 155 - slowed grub advances 42*0.7=29.4 px in 1 s
+ok 156 - enemy records its current slow fraction
+ok 157 - a rimecap never fires
+ok 158 - lvl-2 rimecap slow becomes 0.35
+ok 159 - overlapping rimecap auras take the strongest slow, not the sum
+ok 160 - a leaked grub costs 1 integrity and is removed
+ok 161 - leaked integrity is tracked
+ok 162 - a leaked shellback costs 2 integrity
+ok 163 - a leaked matriarch costs 8 integrity (20 -> 12)
+ok 164 - a leaked skitter costs 1 integrity
+ok 165 - losing the last integrity point enters defeat
+ok 166 - defeat clears the field and the spawn queue
+ok 167 - advance is frozen after defeat
+ok 168 - no building after defeat
+ok 169 - no skills after defeat
+ok 170 - summary reports defeat
+ok 171 - start_game after defeat is a clean restart
+ok 172 - restart resets clock, wave, prep timer and stats
+ok 173 - restart resets cooldowns and unpauses
+ok 174 - pause toggles after restart
+ok 175 - an idle player loses the run
+ok 176 - idle defeat: 20 grub leaks, zero kills
+ok 177 - idle defeat happens during wave 2
+ok 178 - idle player still banks the wave-1 clear reward (272 gold)
+ok 179 - Spore Burst needs a target and does not burn its cooldown
+ok 180 - unknown skill is refused
+ok 181 - Vein Mend refuses at full integrity
+ok 182 - Spore Burst fires when crawlers exist
+ok 183 - grubs take 26 burst damage (40 -> 14)
+ok 184 - skitter takes 26 burst damage (28 -> 2)
+ok 185 - shellback takes 26-4=22 burst damage (150 -> 128)
+ok 186 - Spore Burst goes on a 24 s cooldown
+ok 187 - no kills -> no gold from the burst
+ok 188 - second burst is refused during cooldown
+ok 189 - burst cooldown ticks down with game time
+ok 190 - burst fires against a weak skitter
+ok 191 - burst kill removes the crawler and counts a kill
+ok 192 - killing the last crawler with burst pays +3 bounty, clears the wave and pays +12 reward
+ok 193 - Vein Mend heals +3 integrity
+ok 194 - Vein Mend goes on a 40 s cooldown
+ok 195 - Vein Mend refuses during its cooldown
+ok 196 - Vein Mend clamps integrity at the 20 maximum
+ok 197 - mend at full integrity is refused without cooldown
+ok 198 - mend cooldown ticks during prep
+ok 199 - skills refused on title screen
+ok 200 - title screen phase idle
+ok 201 - coarse and fine stepping reach the same phase/wave
+ok 202 - coarse and fine stepping spawn the same number of enemies
+ok 203 - enemy positions after 600 substeps agree
+ok 204 - elapsed agrees
+ok 205 - two demo-pilot runs both win
+ok 206 - two identical pilot runs are bit-for-bit reproducible in score/kills/integrity/elapsed
+ok 207 - victory score = earned + 10*kills + 100*integrity + 50*waves + 1000
+ok 208 - demo pilot wins the reference run (state=victory)
+ok 209 - victory reports all 10 waves cleared
+ok 210 - victory ends with positive integrity <= 20
+ok 211 - kills + leaks = all 366 crawlers
+ok 212 - the demo run is not a no-hit fantasy: at least one crawler leaks
+ok 213 - demo plan ends with 12 towers and 21 upgrades
+ok 214 - link graph grows to 9..24 links over <=12 towers
+ok 215 - pilot uses both vein arts during the run
+ok 216 - final board has 10 mycelium links
+ok 217 - the run passed through wave-5 combat and fought a Matriarch
+ok 218 - invariants hold every tick: 0<=integrity<=20, gold>=0, levels 1..3
+ok 219 - final score exceeds 8000
+ok 220 - a full victory lasts about 5-7.5 minutes
+ok 221 - start_game after victory fully resets the run
+ok 222 - restart emits only a run_start event
+# pass 222 / # fail 0

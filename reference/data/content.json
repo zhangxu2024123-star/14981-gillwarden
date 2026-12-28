@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "title": "GILLWARDEN",
+    "subtitle": "Lanterns of the Hollow Vein",
+    "order": 14981,
+    "version": "1.0.0",
+    "seed": 14981
+  },
+  "map": {
+    "cols": 20,
+    "rows": 15,
+    "cell": 48,
+    "routes": {
+      "a": [[-1, 2], [3, 2], [3, 5], [8, 5], [8, 2], [13, 2], [13, 7], [20, 7]],
+      "b": [[-1, 11], [4, 11], [4, 8], [8, 8], [8, 12], [12, 12], [12, 7], [20, 7]]
+    },
+    "blocked": [[1, 1], [7, 1], [14, 1], [10, 3], [17, 3], [1, 5], [11, 5], [15, 5], [1, 9], [15, 9], [1, 12], [16, 12], [7, 13], [16, 13], [4, 14], [11, 14]]
+  },
+  "economy": {
+    "starting_gold": 260,
+    "starting_integrity": 20,
+    "prep_time": 10.0,
+    "call_bonus_per_second": 1.0,
+    "sell_refund": 0.7
+  },
+  "links": {
+    "max_links": 2,
+    "range": 2,
+    "base_damage_bonus": 0.15,
+    "mycore_damage_per_level": 0.2,
+    "mycore_rate_per_level": 0.08
+  },
+  "balance": {
+    "max_level": 3,
+    "damage_mult_per_level": 1.5,
+    "range_add_per_level": 0.25,
+    "interval_mult_per_level": 0.9,
+    "slow_add_per_level": 0.05,
+    "upgrade_cost_l2": 0.9,
+    "upgrade_cost_l3": 1.3
+  },
+  "skills": {
+    "burst": {"name": "Spore Burst", "key": "Q", "cooldown": 24.0, "damage": 26.0, "desc": "Saturate the whole mine with caustic spores."},
+    "mend": {"name": "Vein Mend", "key": "E", "cooldown": 40.0, "heal": 3, "desc": "Knit the Vein Heart closed for +3 integrity."}
+  },
+  "tower_order": ["lantern", "briar", "rimecap", "mycore"],
+  "towers": {
+    "lantern": {"name": "Lantern Gill", "role": "attack", "cost": 50, "damage": 9.0, "range": 2.5, "interval": 0.5, "splash": 0.0, "slow": 0.0, "desc": "Cheap, rapid single-target spore bolts."},
+    "briar": {"name": "Briar Spitter", "role": "attack", "cost": 75, "damage": 16.0, "range": 1.9, "interval": 0.85, "splash": 0.9, "slow": 0.0, "desc": "Lobs acid pods that splash every crawler near the impact."},
+    "rimecap": {"name": "Rimecap", "role": "slow", "cost": 60, "damage": 0.0, "range": 2.1, "interval": 0.0, "splash": 0.0, "slow": 0.3, "desc": "Rime aura: chills every crawler in range, slowing its march."},
+    "mycore": {"name": "Mycore", "role": "support", "cost": 95, "damage": 0.0, "range": 0.0, "interval": 0.0, "splash": 0.0, "slow": 0.0, "desc": "No attack. Linked towers gain bonus damage and fire rate."}
+  },
+  "enemy_order": ["grub", "skitter", "shellback", "matriarch"],
+  "enemies": {
+    "grub": {"name": "Gill Grub", "hp": 40.0, "speed": 42.0, "bounty": 4, "leak": 1, "armor": 0.0, "radius": 9.0},
+    "skitter": {"name": "Spore Skitter", "hp": 28.0, "speed": 80.0, "bounty": 3, "leak": 1, "armor": 0.0, "radius": 8.0},
+    "shellback": {"name": "Slag Shellback", "hp": 150.0, "speed": 30.0, "bounty": 9, "leak": 2, "armor": 4.0, "radius": 12.0},
+    "matriarch": {"name": "Blight Matriarch", "hp": 2600.0, "speed": 22.0, "bounty": 55, "leak": 8, "armor": 7.0, "radius": 20.0}
+  },
+  "waves": [
+    {"label": "First Tremor", "reward": 12, "groups": [
+      {"kind": "grub", "route": 0, "count": 7, "gap": 0.8, "delay": 0.0},
+      {"kind": "grub", "route": 1, "count": 6, "gap": 0.9, "delay": 2.0}
+    ]},
+    {"label": "Skittering", "reward": 15, "groups": [
+      {"kind": "grub", "route": 0, "count": 8, "gap": 0.7, "delay": 0.0},
+      {"kind": "skitter", "route": 1, "count": 8, "gap": 0.5, "delay": 1.5},
+      {"kind": "grub", "route": 1, "count": 6, "gap": 0.8, "delay": 5.0}
+    ]},
+    {"label": "Iron Shells", "reward": 18, "groups": [
+      {"kind": "grub", "route": 0, "count": 10, "gap": 0.6, "delay": 0.0},
+      {"kind": "skitter", "route": 0, "count": 6, "gap": 0.45, "delay": 4.0},
+      {"kind": "shellback", "route": 1, "count": 4, "gap": 1.9, "delay": 1.0},
+      {"kind": "grub", "route": 1, "count": 8, "gap": 0.7, "delay": 4.5}
+    ]},
+    {"label": "Crossflow", "reward": 22, "groups": [
+      {"kind": "skitter", "route": 0, "count": 12, "gap": 0.4, "delay": 0.0},
+      {"kind": "grub", "route": 1, "count": 12, "gap": 0.55, "delay": 0.5},
+      {"kind": "shellback", "route": 1, "count": 4, "gap": 2.0, "delay": 3.5},
+      {"kind": "shellback", "route": 0, "count": 2, "gap": 2.0, "delay": 1.0}
+    ]},
+    {"label": "Slag Tide", "reward": 25, "groups": [
+      {"kind": "shellback", "route": 0, "count": 6, "gap": 1.5, "delay": 0.0},
+      {"kind": "grub", "route": 0, "count": 10, "gap": 0.5, "delay": 2.5},
+      {"kind": "skitter", "route": 1, "count": 14, "gap": 0.4, "delay": 0.5},
+      {"kind": "skitter", "route": 0, "count": 8, "gap": 0.45, "delay": 5.5},
+      {"kind": "grub", "route": 1, "count": 6, "gap": 0.6, "delay": 6.0}
+    ]},
+    {"label": "Twin Galleries", "reward": 28, "groups": [
+      {"kind": "grub", "route": 0, "count": 12, "gap": 0.5, "delay": 0.0},
+      {"kind": "shellback", "route": 0, "count": 6, "gap": 1.5, "delay": 2.5},
+      {"kind": "skitter", "route": 1, "count": 12, "gap": 0.4, "delay": 0.0},
+      {"kind": "shellback", "route": 1, "count": 6, "gap": 1.6, "delay": 2.5}
+    ]},
+    {"label": "Rush of Gnaw", "reward": 32, "groups": [
+      {"kind": "skitter", "route": 0, "count": 16, "gap": 0.33, "delay": 0.0},
+      {"kind": "grub", "route": 1, "count": 14, "gap": 0.42, "delay": 0.3},
+      {"kind": "shellback", "route": 1, "count": 7, "gap": 1.4, "delay": 2.0},
+      {"kind": "grub", "route": 0, "count": 10, "gap": 0.5, "delay": 5.0},
+      {"kind": "shellback", "route": 0, "count": 4, "gap": 1.5, "delay": 2.5}
+    ]},
+    {"label": "Crusted Deep", "reward": 36, "groups": [
+      {"kind": "shellback", "route": 0, "count": 8, "gap": 1.3, "delay": 0.0},
+      {"kind": "skitter", "route": 0, "count": 12, "gap": 0.35, "delay": 2.5},
+      {"kind": "shellback", "route": 1, "count": 8, "gap": 1.3, "delay": 0.4},
+      {"kind": "skitter", "route": 1, "count": 14, "gap": 0.35, "delay": 3.5},
+      {"kind": "matriarch", "route": 0, "count": 1, "gap": 1.0, "delay": 8.0}
+    ]},
+    {"label": "The Matriarch", "reward": 40, "groups": [
+      {"kind": "matriarch", "route": 0, "count": 1, "gap": 1.0, "delay": 0.5},
+      {"kind": "grub", "route": 0, "count": 10, "gap": 0.45, "delay": 2.5},
+      {"kind": "skitter", "route": 1, "count": 14, "gap": 0.35, "delay": 0.0},
+      {"kind": "shellback", "route": 1, "count": 6, "gap": 1.4, "delay": 2.5},
+      {"kind": "skitter", "route": 0, "count": 10, "gap": 0.4, "delay": 7.0},
+      {"kind": "shellback", "route": 0, "count": 5, "gap": 1.5, "delay": 3.0}
+    ]},
+    {"label": "Heart of the Vein", "reward": 50, "groups": [
+      {"kind": "matriarch", "route": 0, "count": 1, "gap": 1.0, "delay": 0.0},
+      {"kind": "matriarch", "route": 1, "count": 1, "gap": 1.0, "delay": 4.0},
+      {"kind": "shellback", "route": 0, "count": 6, "gap": 1.4, "delay": 3.0},
+      {"kind": "skitter", "route": 1, "count": 16, "gap": 0.3, "delay": 2.0},
+      {"kind": "shellback", "route": 1, "count": 7, "gap": 1.4, "delay": 4.0},
+      {"kind": "grub", "route": 0, "count": 10, "gap": 0.42, "delay": 7.0},
+      {"kind": "skitter", "route": 0, "count": 12, "gap": 0.33, "delay": 10.0}
+    ]}
+  ]
+}

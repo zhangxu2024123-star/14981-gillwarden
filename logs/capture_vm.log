@@ -1,0 +1,34 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 23.2.1-1ubuntu3.1~22.04.4 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 15.0.7, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1334:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5182:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5705:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2664:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_driver.cpp:244)
+
+GILLWARDEN_READY godot=4.8-stable (official) audio_loaded=12 waves=10 enemies=4 towers=4 capture=true
+CAPTURE 01_title.png 1280x720 err=0 shots=1 sim=0.00 state=title phase=idle wave=0 integrity=20 gold=260 towers=0 links=0 enemies=0 music_playing=true music_pos=1.49 audio_loaded=12 speed=x1
+CAPTURE 02_build_plan.png 1280x720 err=0 shots=2 sim=0.70 state=playing phase=prep wave=0 integrity=20 gold=260 towers=0 links=0 enemies=0 music_playing=true music_pos=2.23 audio_loaded=12 speed=x1
+CAPTURE 03_combat_early.png 1280x720 err=0 shots=3 sim=3.36 state=playing phase=combat wave=0 integrity=20 gold=34 towers=4 links=4 enemies=5 music_playing=true music_pos=3.16 audio_loaded=12 speed=x3
+CAPTURE 04_combat_mid.png 1280x720 err=0 shots=4 sim=98.25 state=playing phase=combat wave=4 integrity=20 gold=21 towers=8 links=7 enemies=12 music_playing=true music_pos=2.55 audio_loaded=12 speed=x3
+CAPTURE 05_matriarch.png 1280x720 err=0 shots=5 sim=190.35 state=playing phase=combat wave=7 integrity=20 gold=29 towers=11 links=10 enemies=34 music_playing=true music_pos=1.11 audio_loaded=12 speed=x3
+RESULT victory=true {"built":12,"bursts":16,"defeat":false,"early_bonus":90,"earned":2222,"elapsed":383.184212266673,"gold":307,"integrity":18,"kills":365,"leaks":1,"links":10,"max_integrity":20,"mends":2,"score":9172,"spent":2175,"state":"victory","towers":12,"upgrades":21,"victory":true,"wave_index":10,"wave_total":10,"waves_cleared":10}
+CAPTURE 06_victory.png 1280x720 err=0 shots=6 sim=383.18 state=victory phase=ended wave=10 integrity=18 gold=307 towers=12 links=10 enemies=0 music_playing=true music_pos=2.78 audio_loaded=12 speed=x3
+RESTART_AFTER_VICTORY state=playing phase=prep wave=0 integrity=20 gold=260 towers=0
+CAPTURE 07_restart_after_victory.png 1280x720 err=0 shots=7 sim=1.27 state=playing phase=prep wave=0 integrity=20 gold=260 towers=0 links=0 enemies=0 music_playing=true music_pos=4.08 audio_loaded=12 speed=x1
+RESULT defeat=true {"built":0,"bursts":0,"defeat":true,"early_bonus":0,"earned":12,"elapsed":88.5387736666675,"gold":272,"integrity":0,"kills":0,"leaks":20,"links":0,"max_integrity":20,"mends":0,"score":62,"spent":0,"state":"defeat","towers":0,"upgrades":0,"victory":false,"wave_index":1,"wave_total":10,"waves_cleared":1}
+CAPTURE 08_defeat.png 1280x720 err=0 shots=8 sim=88.54 state=defeat phase=ended wave=1 integrity=0 gold=272 towers=0 links=0 enemies=0 music_playing=true music_pos=2.26 audio_loaded=12 speed=x3
+RESTART_AFTER_DEFEAT state=playing phase=prep wave=0 integrity=20 gold=260 towers=0
+CAPTURE 09_restart_after_defeat.png 1280x720 err=0 shots=9 sim=1.26 state=playing phase=prep wave=0 integrity=20 gold=260 towers=0 links=0 enemies=0 music_playing=true music_pos=3.56 audio_loaded=12 speed=x1
+CAPTURE_DONE shots=9
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)

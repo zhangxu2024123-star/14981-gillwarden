@@ -1,0 +1,116 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+HCHECK PASS api.core_loads res://scripts/core.gd
+HCHECK PASS api.fresh_state state=title phase=idle gold=260
+HCHECK PASS api.tables defs 4/4 waves 10
+HCHECK PASS api.public_methods missing: 
+HCHECK PASS api.probe_hooks missing: 
+HCHECK PASS api.economy_pinned 260 / 20 / 10 s / 0.7
+HCHECK PASS api.link_contract_pinned 2 links / range 2 / .15 / .2 / .08
+HCHECK PASS api.level_contract_pinned 3 levels, x1.5, x0.9, +0.25 cell
+HCHECK PASS api.skills_pinned burst 26 dmg / 24 s; mend +3 / 40 s
+HCHECK PASS api.waves_wellformed groups ok, total=366
+HCHECK PASS api.map 20x15x48, 8 waypoints x2
+HCHECK PASS api.routes entries 120/552, shared exit, >1400 px each
+HCHECK PASS life.title_blocks_building place on title returns -1
+HCHECK PASS life.title_no_clock elapsed=0.0
+HCHECK PASS life.start playing/prep/10 s
+HCHECK PASS life.start_resources 260/20/empty
+HCHECK PASS life.advance_delta prep=8.99999999999995 elapsed=1.0
+HCHECK PASS life.wave_autostart phase=combat queue=13
+HCHECK PASS life.first_spawn enemies=1
+HCHECK PASS life.all_spawned queue=0 enemies=13
+HCHECK PASS life.no_call_in_combat call_next_wave=false
+HCHECK PASS life.run_start_event 1
+HCHECK PASS life.drain_clears second drain empty
+HCHECK PASS life.pause_freezes elapsed=1.0 -> 1.0
+HCHECK PASS life.pause_resumes elapsed=1.5
+HCHECK PASS build.lantern id=1 gold=210
+HCHECK PASS build.validation occ=occupied route=on_route blocked=blocked oob=out_of_bounds kind=unknown_kind
+HCHECK PASS build.failed_place_keeps_gold gold=210
+HCHECK PASS build.no_gold gold=10 err=gold
+HCHECK FAIL build.upgrade_costs -1 -1 -1 -1 -1 -1
+HCHECK FAIL build.upgrade_flow gold 210 -> 210 -> 210, lvl 1 -> 1 -> 1, err=not_implemented
+HCHECK FAIL build.upgrade_effects dmg=9.0 rng=120.0 int=0.5
+HCHECK PASS build.tower_upgrade_cost max-level cost=-1, unknown tower empty
+HCHECK FAIL build.upgrade_needs_gold err=not_implemented
+HCHECK PASS build.sell_unknown refund=-1
+HCHECK FAIL build.sell_invested invested 50+45+65=160 -> refund 25 (expect 112), gold 210 -> 235, err=
+HCHECK FAIL build.sell_stats sold=1 refunded=25
+HCHECK FAIL build.sell_base refund=25 gold=235
+HCHECK PASS links.lone_tower links=0 mult=1.0
+HCHECK FAIL links.pair links=[] mult=1.0
+HCHECK FAIL links.triangle links=[] mult1=1.0 mult3=1.0
+HCHECK FAIL links.fourth_recompute links=[] new=[]
+HCHECK FAIL links.far_no_link links=0 far links=[]
+HCHECK FAIL links.sell_rebuild refund=25 links=[] t1.links=[]
+HCHECK FAIL links.chebyshev_range2 links=0
+HCHECK PASS links.distance3 links=0
+HCHECK FAIL links.mycore_base links=[] dmg=1.0 rate=1.0
+HCHECK FAIL links.mycore_no_attack role=support
+HCHECK FAIL links.mycore_l2 dmg=1.0 rate=1.0
+HCHECK FAIL links.mycore_l3 dmg=1.0 rate=1.0
+HCHECK FAIL links.mycore_scoped links=0 far=[] dmg=1.0
+HCHECK FAIL links.max_two_per_tower max degree=0 links=0
+HCHECK FAIL target.default_first picked=-1
+HCHECK FAIL target.last set=false picked=-1
+HCHECK FAIL target.strong set=false picked=-1
+HCHECK FAIL target.nearest set=false picked=-1
+HCHECK FAIL target.invalid_mode err=not_implemented
+HCHECK FAIL target.cycle_order ["", "", "", ""]
+HCHECK PASS target.unknown_tower cycle=''
+HCHECK FAIL target.strong_fires shellback=150.0 grub=40.0 shots=0
+HCHECK PASS target.no_enemy_no_shot shots=0 cooldown=0.0
+HCHECK PASS target.out_of_range shots=0 hp=40.0
+HCHECK FAIL combat.linked_damage hp=40.0 shots=0
+HCHECK FAIL combat.cadence_armor shots=0 hp=2600.0
+HCHECK FAIL combat.briar_splash hp=40.0/40.0/40.0 dealt=0.0
+HCHECK FAIL combat.armor_floor after 3 raw: 147.0, after 16 raw: 131.0
+HCHECK PASS combat.kill_bounty dead=true gold 260 -> 263 kills=1
+HCHECK FAIL combat.slow_value in=0.0 out=0.0
+HCHECK FAIL combat.slow_movement dist=570.000000000003 shots=0
+HCHECK FAIL combat.slow_upgrade slow=0.0
+HCHECK PASS combat.no_slow_baseline dist=570.000000000003
+HCHECK FAIL combat.slow_no_stack slow=0.0
+HCHECK PASS leak.grub integrity=19 leaks=1
+HCHECK PASS leak.shellback integrity=18
+HCHECK PASS leak.matriarch integrity=12 state=playing
+HCHECK PASS defeat.trigger state=defeat integrity=0 enemies=0
+HCHECK PASS defeat.frozen elapsed frozen, build/skill refused
+HCHECK FAIL restart.after_defeat elapsed=0.06666666666667 prep=10.0 gold=260 stats.kills=0 burst_cd=0.0 paused=false
+HCHECK FAIL skills.refusals burst='not_implemented' mend='not_implemented'
+HCHECK FAIL skills.burst_all hp=[40.0, 40.0, 28.0, 150.0] gold 260 -> 260
+HCHECK FAIL skills.burst_cooldown cd=0.0 bursts=0 err=not_implemented
+HCHECK FAIL skills.cooldown_ticks cd=0.0
+HCHECK FAIL skills.burst_kill_wave gold 260 -> 260 phase=combat wave=0
+HCHECK FAIL skills.mend integrity=15 cd=0.0 second=false err=not_implemented
+HCHECK FAIL skills.mend_clamp integrity=19 err=not_implemented
+HCHECK FAIL skills.mend_ticks_in_prep cd=0.0
+HCHECK PASS skills.title_refused skills unavailable on title
+HCHECK FAIL flow.early_call_bonus gold 260 -> 260 early_bonus=0
+HCHECK PASS flow.call_twice_refused second call returns false
+HCHECK PASS flow.deterministic_substeps advance(10.0) == 600 x advance(1/60)
+HCHECK PASS flow.summary_keys missing keys or wrong state
+HCHECK PASS flow.score_formula score=2000 summary=2000
+HCHECK PASS flow.escalation wave1 hp 520, wave10 hp 8334
+HCHECK FAIL pilot.victory state=defeat wave_index=1 integrity=0 kills=0 leaks=20 elapsed=68.5499999999974
+HCHECK FAIL pilot.ten_waves cleared=1
+HCHECK FAIL pilot.integrity_positive integrity=0
+HCHECK FAIL pilot.all_crawlers_accounted kills 0 + leaks 20
+HCHECK FAIL pilot.built_and_upgraded built=4 upgrades=0
+HCHECK FAIL pilot.used_links max_links=0 final=0
+HCHECK FAIL pilot.used_both_arts bursts=0 mends=0
+HCHECK FAIL pilot.saw_matriarch matriarch observed=false
+HCHECK PASS pilot.invariants bad bitmask=0
+HCHECK PASS pilot.gold_conservation gold=37 earned=12 spent=235
+HCHECK FAIL pilot.score_formula score=62
+HCHECK FAIL pilot.duration elapsed=68.5499999999974
+HCHECK PASS pilot.reproducible run2 score=62 kills=0 integrity=0 elapsed=68.5499999999974
+HCHECK FAIL pilot.restart_after_victory after victory restart: elapsed=68.5499999999974 prep=10.0 kills=0 links=0
+HCHECK FAIL pilot.restart_only_run_start events=32
+HCHECK PASS idle.loses state=defeat integrity=0
+HCHECK PASS idle.leaks_20 leaks=20 kills=0
+HCHECK PASS idle.wave2 wave_index=1 elapsed=88.5333333333296
+HCHECK PASS idle.gold_reward gold=272
+HCHECK PASS idle.summary score=62
+HARNESS_SUMMARY pass=57 fail=56

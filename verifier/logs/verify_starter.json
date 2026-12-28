@@ -1,0 +1,831 @@
+{
+ "order": 14981,
+ "title": "GILLWARDEN - Lanterns of the Hollow Vein",
+ "tool": "independent verifier 1.0",
+ "candidate": "/home/ops/b2_20261228_pm/14981/starter",
+ "godot": "/home/ops/tools/godot48/Godot_v4.8-stable_linux.x86_64",
+ "godot_version": "4.8.stable.official.6b1d9928d",
+ "render_skipped": true,
+ "started_utc": "2026-12-28T13:55:57+00:00",
+ "elapsed_s": 1.8,
+ "verdict": "REJECT",
+ "passed": false,
+ "ok": 68,
+ "total": 126,
+ "groups": {
+  "STATIC": {
+   "ok": 10,
+   "total": 11
+  },
+  "HARNESS": {
+   "ok": 58,
+   "total": 115
+  }
+ },
+ "pilot": {
+  "built": 4,
+  "bursts": 0,
+  "defeat": true,
+  "early_bonus": 0,
+  "earned": 12,
+  "elapsed": 68.5499999999974,
+  "gold": 37,
+  "integrity": 0,
+  "kills": 0,
+  "leaks": 20,
+  "links": 0,
+  "max_integrity": 20,
+  "mends": 0,
+  "score": 62,
+  "spent": 235,
+  "state": "defeat",
+  "towers": 4,
+  "upgrades": 0,
+  "victory": false,
+  "wave_index": 1,
+  "wave_total": 10,
+  "waves_cleared": 1
+ },
+ "idle": {
+  "built": 0,
+  "bursts": 0,
+  "defeat": true,
+  "early_bonus": 0,
+  "earned": 12,
+  "elapsed": 88.5333333333296,
+  "gold": 272,
+  "integrity": 0,
+  "kills": 0,
+  "leaks": 20,
+  "links": 0,
+  "max_integrity": 20,
+  "mends": 0,
+  "score": 62,
+  "spent": 0,
+  "state": "defeat",
+  "towers": 0,
+  "upgrades": 0,
+  "victory": false,
+  "wave_index": 1,
+  "wave_total": 10,
+  "waves_cleared": 1
+ },
+ "checks": [
+  {
+   "group": "STATIC",
+   "id": "files.required",
+   "ok": true,
+   "detail": "required files present (incl. 12 WAVs)"
+  },
+  {
+   "group": "STATIC",
+   "id": "project.settings",
+   "ok": true,
+   "detail": "Godot 4.8, 1280x720, GL Compatibility, main.tscn"
+  },
+  {
+   "group": "STATIC",
+   "id": "main.scene",
+   "ok": true,
+   "detail": "main.tscn references scripts/main.gd on a Control"
+  },
+  {
+   "group": "STATIC",
+   "id": "content.pinned_sha256",
+   "ok": true,
+   "detail": "sha256=95c8d9e44792128a"
+  },
+  {
+   "group": "STATIC",
+   "id": "audio.pinned_sha256",
+   "ok": true,
+   "detail": "all 12 WAV sha256 match the canonical procedural set"
+  },
+  {
+   "group": "STATIC",
+   "id": "audio.wav_headers",
+   "ok": true,
+   "detail": "12 WAVs: 44.1 kHz mono 16-bit, documented durations"
+  },
+  {
+   "group": "STATIC",
+   "id": "audio.provenance",
+   "ok": true,
+   "detail": "PROVENANCE.txt lists the synthesised recipe, seed and all 12 sha256"
+  },
+  {
+   "group": "STATIC",
+   "id": "scripts.api_surface",
+   "ok": true,
+   "detail": "all 28 documented functions are present in core.gd"
+  },
+  {
+   "group": "STATIC",
+   "id": "scripts.capture_mode",
+   "ok": false,
+   "detail": "missing: --capture-dir,--scenario,save_png,CAPTURE_DONE"
+  },
+  {
+   "group": "STATIC",
+   "id": "sources.no_network_or_exec",
+   "ok": true,
+   "detail": "no network / shell-exec tokens in game sources"
+  },
+  {
+   "group": "STATIC",
+   "id": "sources.original_procedural_assets",
+   "ok": true,
+   "detail": "no external image/font/audio files (art is procedural)"
+  },
+  {
+   "group": "HARNESS",
+   "id": "exit_and_report",
+   "ok": false,
+   "detail": "exit=1 report_exists=True"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.core_loads",
+   "ok": true,
+   "detail": "res://scripts/core.gd"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.fresh_state",
+   "ok": true,
+   "detail": "state=title phase=idle gold=260"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.tables",
+   "ok": true,
+   "detail": "defs 4/4 waves 10"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.public_methods",
+   "ok": true,
+   "detail": "missing: "
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.probe_hooks",
+   "ok": true,
+   "detail": "missing: "
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.economy_pinned",
+   "ok": true,
+   "detail": "260 / 20 / 10 s / 0.7"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.link_contract_pinned",
+   "ok": true,
+   "detail": "2 links / range 2 / .15 / .2 / .08"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.level_contract_pinned",
+   "ok": true,
+   "detail": "3 levels, x1.5, x0.9, +0.25 cell"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.skills_pinned",
+   "ok": true,
+   "detail": "burst 26 dmg / 24 s; mend +3 / 40 s"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.waves_wellformed",
+   "ok": true,
+   "detail": "groups ok, total=366"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.map",
+   "ok": true,
+   "detail": "20x15x48, 8 waypoints x2"
+  },
+  {
+   "group": "HARNESS",
+   "id": "api.routes",
+   "ok": true,
+   "detail": "entries 120/552, shared exit, >1400 px each"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.title_blocks_building",
+   "ok": true,
+   "detail": "place on title returns -1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.title_no_clock",
+   "ok": true,
+   "detail": "elapsed=0.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.start",
+   "ok": true,
+   "detail": "playing/prep/10 s"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.start_resources",
+   "ok": true,
+   "detail": "260/20/empty"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.advance_delta",
+   "ok": true,
+   "detail": "prep=8.99999999999995 elapsed=1.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.wave_autostart",
+   "ok": true,
+   "detail": "phase=combat queue=13"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.first_spawn",
+   "ok": true,
+   "detail": "enemies=1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.all_spawned",
+   "ok": true,
+   "detail": "queue=0 enemies=13"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.no_call_in_combat",
+   "ok": true,
+   "detail": "call_next_wave=false"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.run_start_event",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.drain_clears",
+   "ok": true,
+   "detail": "second drain empty"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.pause_freezes",
+   "ok": true,
+   "detail": "elapsed=1.0 -> 1.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "life.pause_resumes",
+   "ok": true,
+   "detail": "elapsed=1.5"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.lantern",
+   "ok": true,
+   "detail": "id=1 gold=210"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.validation",
+   "ok": true,
+   "detail": "occ=occupied route=on_route blocked=blocked oob=out_of_bounds kind=unknown_kind"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.failed_place_keeps_gold",
+   "ok": true,
+   "detail": "gold=210"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.no_gold",
+   "ok": true,
+   "detail": "gold=10 err=gold"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.upgrade_costs",
+   "ok": false,
+   "detail": "-1 -1 -1 -1 -1 -1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.upgrade_flow",
+   "ok": false,
+   "detail": "gold 210 -> 210 -> 210, lvl 1 -> 1 -> 1, err=not_implemented"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.upgrade_effects",
+   "ok": false,
+   "detail": "dmg=9.0 rng=120.0 int=0.5"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.tower_upgrade_cost",
+   "ok": true,
+   "detail": "max-level cost=-1, unknown tower empty"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.upgrade_needs_gold",
+   "ok": false,
+   "detail": "err=not_implemented"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.sell_unknown",
+   "ok": true,
+   "detail": "refund=-1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.sell_invested",
+   "ok": false,
+   "detail": "invested 50+45+65=160 -> refund 25 (expect 112), gold 210 -> 235, err="
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.sell_stats",
+   "ok": false,
+   "detail": "sold=1 refunded=25"
+  },
+  {
+   "group": "HARNESS",
+   "id": "build.sell_base",
+   "ok": false,
+   "detail": "refund=25 gold=235"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.lone_tower",
+   "ok": true,
+   "detail": "links=0 mult=1.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.pair",
+   "ok": false,
+   "detail": "links=[] mult=1.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.triangle",
+   "ok": false,
+   "detail": "links=[] mult1=1.0 mult3=1.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.fourth_recompute",
+   "ok": false,
+   "detail": "links=[] new=[]"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.far_no_link",
+   "ok": false,
+   "detail": "links=0 far links=[]"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.sell_rebuild",
+   "ok": false,
+   "detail": "refund=25 links=[] t1.links=[]"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.chebyshev_range2",
+   "ok": false,
+   "detail": "links=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.distance3",
+   "ok": true,
+   "detail": "links=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.mycore_base",
+   "ok": false,
+   "detail": "links=[] dmg=1.0 rate=1.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.mycore_no_attack",
+   "ok": false,
+   "detail": "role=support"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.mycore_l2",
+   "ok": false,
+   "detail": "dmg=1.0 rate=1.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.mycore_l3",
+   "ok": false,
+   "detail": "dmg=1.0 rate=1.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.mycore_scoped",
+   "ok": false,
+   "detail": "links=0 far=[] dmg=1.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "links.max_two_per_tower",
+   "ok": false,
+   "detail": "max degree=0 links=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "target.default_first",
+   "ok": false,
+   "detail": "picked=-1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "target.last",
+   "ok": false,
+   "detail": "set=false picked=-1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "target.strong",
+   "ok": false,
+   "detail": "set=false picked=-1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "target.nearest",
+   "ok": false,
+   "detail": "set=false picked=-1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "target.invalid_mode",
+   "ok": false,
+   "detail": "err=not_implemented"
+  },
+  {
+   "group": "HARNESS",
+   "id": "target.cycle_order",
+   "ok": false,
+   "detail": "[\"\", \"\", \"\", \"\"]"
+  },
+  {
+   "group": "HARNESS",
+   "id": "target.unknown_tower",
+   "ok": true,
+   "detail": "cycle=''"
+  },
+  {
+   "group": "HARNESS",
+   "id": "target.strong_fires",
+   "ok": false,
+   "detail": "shellback=150.0 grub=40.0 shots=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "target.no_enemy_no_shot",
+   "ok": true,
+   "detail": "shots=0 cooldown=0.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "target.out_of_range",
+   "ok": true,
+   "detail": "shots=0 hp=40.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "combat.linked_damage",
+   "ok": false,
+   "detail": "hp=40.0 shots=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "combat.cadence_armor",
+   "ok": false,
+   "detail": "shots=0 hp=2600.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "combat.briar_splash",
+   "ok": false,
+   "detail": "hp=40.0/40.0/40.0 dealt=0.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "combat.armor_floor",
+   "ok": false,
+   "detail": "after 3 raw: 147.0, after 16 raw: 131.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "combat.kill_bounty",
+   "ok": true,
+   "detail": "dead=true gold 260 -> 263 kills=1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "combat.slow_value",
+   "ok": false,
+   "detail": "in=0.0 out=0.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "combat.slow_movement",
+   "ok": false,
+   "detail": "dist=570.000000000003 shots=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "combat.slow_upgrade",
+   "ok": false,
+   "detail": "slow=0.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "combat.no_slow_baseline",
+   "ok": true,
+   "detail": "dist=570.000000000003"
+  },
+  {
+   "group": "HARNESS",
+   "id": "combat.slow_no_stack",
+   "ok": false,
+   "detail": "slow=0.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "leak.grub",
+   "ok": true,
+   "detail": "integrity=19 leaks=1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "leak.shellback",
+   "ok": true,
+   "detail": "integrity=18"
+  },
+  {
+   "group": "HARNESS",
+   "id": "leak.matriarch",
+   "ok": true,
+   "detail": "integrity=12 state=playing"
+  },
+  {
+   "group": "HARNESS",
+   "id": "defeat.trigger",
+   "ok": true,
+   "detail": "state=defeat integrity=0 enemies=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "defeat.frozen",
+   "ok": true,
+   "detail": "elapsed frozen, build/skill refused"
+  },
+  {
+   "group": "HARNESS",
+   "id": "restart.after_defeat",
+   "ok": false,
+   "detail": "elapsed=0.06666666666667 prep=10.0 gold=260 stats.kills=0 burst_cd=0.0 paused=false"
+  },
+  {
+   "group": "HARNESS",
+   "id": "skills.refusals",
+   "ok": false,
+   "detail": "burst='not_implemented' mend='not_implemented'"
+  },
+  {
+   "group": "HARNESS",
+   "id": "skills.burst_all",
+   "ok": false,
+   "detail": "hp=[40.0, 40.0, 28.0, 150.0] gold 260 -> 260"
+  },
+  {
+   "group": "HARNESS",
+   "id": "skills.burst_cooldown",
+   "ok": false,
+   "detail": "cd=0.0 bursts=0 err=not_implemented"
+  },
+  {
+   "group": "HARNESS",
+   "id": "skills.cooldown_ticks",
+   "ok": false,
+   "detail": "cd=0.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "skills.burst_kill_wave",
+   "ok": false,
+   "detail": "gold 260 -> 260 phase=combat wave=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "skills.mend",
+   "ok": false,
+   "detail": "integrity=15 cd=0.0 second=false err=not_implemented"
+  },
+  {
+   "group": "HARNESS",
+   "id": "skills.mend_clamp",
+   "ok": false,
+   "detail": "integrity=19 err=not_implemented"
+  },
+  {
+   "group": "HARNESS",
+   "id": "skills.mend_ticks_in_prep",
+   "ok": false,
+   "detail": "cd=0.0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "skills.title_refused",
+   "ok": true,
+   "detail": "skills unavailable on title"
+  },
+  {
+   "group": "HARNESS",
+   "id": "flow.early_call_bonus",
+   "ok": false,
+   "detail": "gold 260 -> 260 early_bonus=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "flow.call_twice_refused",
+   "ok": true,
+   "detail": "second call returns false"
+  },
+  {
+   "group": "HARNESS",
+   "id": "flow.deterministic_substeps",
+   "ok": true,
+   "detail": "advance(10.0) == 600 x advance(1/60)"
+  },
+  {
+   "group": "HARNESS",
+   "id": "flow.summary_keys",
+   "ok": true,
+   "detail": "missing keys or wrong state"
+  },
+  {
+   "group": "HARNESS",
+   "id": "flow.score_formula",
+   "ok": true,
+   "detail": "score=2000 summary=2000"
+  },
+  {
+   "group": "HARNESS",
+   "id": "flow.escalation",
+   "ok": true,
+   "detail": "wave1 hp 520, wave10 hp 8334"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.victory",
+   "ok": false,
+   "detail": "state=defeat wave_index=1 integrity=0 kills=0 leaks=20 elapsed=68.5499999999974"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.ten_waves",
+   "ok": false,
+   "detail": "cleared=1"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.integrity_positive",
+   "ok": false,
+   "detail": "integrity=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.all_crawlers_accounted",
+   "ok": false,
+   "detail": "kills 0 + leaks 20"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.built_and_upgraded",
+   "ok": false,
+   "detail": "built=4 upgrades=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.used_links",
+   "ok": false,
+   "detail": "max_links=0 final=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.used_both_arts",
+   "ok": false,
+   "detail": "bursts=0 mends=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.saw_matriarch",
+   "ok": false,
+   "detail": "matriarch observed=false"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.invariants",
+   "ok": true,
+   "detail": "bad bitmask=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.gold_conservation",
+   "ok": true,
+   "detail": "gold=37 earned=12 spent=235"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.score_formula",
+   "ok": false,
+   "detail": "score=62"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.duration",
+   "ok": false,
+   "detail": "elapsed=68.5499999999974"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.reproducible",
+   "ok": true,
+   "detail": "run2 score=62 kills=0 integrity=0 elapsed=68.5499999999974"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.restart_after_victory",
+   "ok": false,
+   "detail": "after victory restart: elapsed=68.5499999999974 prep=10.0 kills=0 links=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "pilot.restart_only_run_start",
+   "ok": false,
+   "detail": "events=32"
+  },
+  {
+   "group": "HARNESS",
+   "id": "idle.loses",
+   "ok": true,
+   "detail": "state=defeat integrity=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "idle.leaks_20",
+   "ok": true,
+   "detail": "leaks=20 kills=0"
+  },
+  {
+   "group": "HARNESS",
+   "id": "idle.wave2",
+   "ok": true,
+   "detail": "wave_index=1 elapsed=88.5333333333296"
+  },
+  {
+   "group": "HARNESS",
+   "id": "idle.gold_reward",
+   "ok": true,
+   "detail": "gold=272"
+  },
+  {
+   "group": "HARNESS",
+   "id": "idle.summary",
+   "ok": true,
+   "detail": "score=62"
+  },
+  {
+   "group": "HARNESS",
+   "id": "report_counts_consistent",
+   "ok": true,
+   "detail": "harness passed=57 failed=56 checks=113"
+  }
+ ]
+}
